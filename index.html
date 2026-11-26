@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>AI Chat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#262624" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AI Chat">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="대화 목록">
+    <div class="sb-head">
+      <div class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg><span>AI Chat</span></div>
+      <button class="icon-btn only-drawer" id="sbClose" aria-label="사이드바 닫기"><svg viewBox="0 0 24 24"><use href="#x"/></svg></button>
+    </div>
+    <button class="new-chat" id="newChat"><svg viewBox="0 0 24 24"><use href="#plus"/></svg><span>새 채팅</span></button>
+    <div class="sb-label">최근 항목</div>
+    <nav class="history" id="history"></nav>
+    <div class="sb-foot">
+      <button class="sb-item" id="themeBtn"><svg viewBox="0 0 24 24"><use href="#sun"/></svg><span id="themeLabel">테마: 자동</span></button>
+      <button class="sb-item" id="clearAll"><svg viewBox="0 0 24 24"><use href="#trash"/></svg><span>모든 대화 삭제</span></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="메뉴 열기"><svg viewBox="0 0 24 24"><use href="#menu"/></svg></button>
+      <div class="title" id="chatTitle">새 채팅</div>
+      <button class="icon-btn" id="newChatTop" aria-label="새 채팅"><svg viewBox="0 0 24 24"><use href="#plus"/></svg></button>
+    </header>
+
+    <section class="scroller" id="scroller">
+      <div class="thread" id="thread"></div>
+    </section>
+
+    <button class="to-bottom" id="toBottom" aria-label="맨 아래로" hidden><svg viewBox="0 0 24 24"><use href="#down"/></svg></button>
+
+    <footer class="composer-wrap">
+      <form class="composer" id="form" autocomplete="off">
+        <textarea id="input" rows="1" placeholder="오늘 어떤 도움이 필요하신가요?" enterkeyhint="send" aria-label="메시지 입력"></textarea>
+        <div class="c-row">
+          <span class="model">Sonnet</span>
+          <button type="submit" class="send" id="send" aria-label="보내기" disabled><svg viewBox="0 0 24 24"><use href="#up"/></svg></button>
+        </div>
+      </form>
+      <p class="disclaimer">AI는 실수를 할 수 있습니다. 중요한 정보는 다시 확인해 주세요.</p>
+    </footer>
+  </main>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l1.9 6.6 5.9-3.5-3.5 5.9 6.6 1.9-6.6 1.9 3.5 5.9-5.9-3.5L12 22.5l-1.9-6.6-5.9 3.5 3.5-5.9L1.1 12l6.6-1.9-3.5-5.9 5.9 3.5z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 19V6M6 11.5l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 5v13M6 12.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0012.5 4h-6A2.5 2.5 0 004 6.5v6A2.5 2.5 0 006.5 15H9"/></g></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="retry" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></g></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></g></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  </defs>
+</svg>
+
+<script src="app.js"></script>
+</body>
+</html>
