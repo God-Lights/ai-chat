@@ -1,0 +1,15 @@
+{
+  "name": "ai-chat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bash scripts/dev.sh",
+    "setup": "bash scripts/setup.sh",
+    "deploy": "wrangler deploy -c worker/wrangler.toml && wrangler pages deploy public --project-name ai-chat",
+    "db:remote": "wrangler d1 migrations apply ai-chat --remote",
+    "db:local": "wrangler d1 migrations apply ai-chat --local --persist-to .wrangler/state"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,16 @@
+# Cloudflare Pages project (static files in public/, API in functions/)
+name = "ai-chat"
+compatibility_date = "2025-06-01"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ai-chat"
+database_id = "REPLACE_WITH_D1_ID"   # `npm run setup` fills this in
+migrations_dir = "migrations"
+
+# Durable Object class lives in the separate Worker `ai-chat-do` (worker/)
+[[durable_objects.bindings]]
+name = "CHAT_SESSION"
+class_name = "ChatSession"
+script_name = "ai-chat-do"

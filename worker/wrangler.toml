@@ -1,0 +1,18 @@
+# Worker that hosts the ChatSession Durable Object (Pages can't define DO classes)
+name = "ai-chat-do"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[[durable_objects.bindings]]
+name = "CHAT_SESSION"
+class_name = "ChatSession"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatSession"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ai-chat"
+database_id = "REPLACE_WITH_D1_ID"   # `npm run setup` fills this in
+migrations_dir = "../migrations"

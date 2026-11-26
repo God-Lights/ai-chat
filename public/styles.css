@@ -152,6 +152,12 @@ svg { width: 20px; height: 20px; flex: none; }
   background: var(--surface); box-shadow: var(--shadow);
 }
 
+.toast {
+  position: absolute; left: 50%; transform: translateX(-50%); z-index: 6; max-width: min(92%, 480px);
+  bottom: calc(var(--composer-h, 130px) + 56px); background: var(--text); color: var(--bg);
+  padding: 10px 16px; border-radius: 12px; font-size: 14px; box-shadow: var(--shadow); animation: rise .2s ease-out;
+}
+
 /* ---------- Composer ---------- */
 .composer-wrap { flex: none; padding: 4px calc(var(--safe-r) + 12px) calc(var(--safe-b) + 8px) calc(var(--safe-l) + 12px); }
 .composer, .disclaimer { max-width: 760px; margin-left: auto; margin-right: auto; }
