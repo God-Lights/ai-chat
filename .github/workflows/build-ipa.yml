@@ -1,0 +1,46 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: ["claude/**", main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos || true
+
+      - name: Build (no signing)
+        run: |
+          xcodebuild \
+            -project SpeedProbe.xcodeproj \
+            -scheme SpeedProbe \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/SpeedProbe.app Payload/
+          zip -qr SpeedProbe.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpeedProbe-unsigned-ipa
+          path: SpeedProbe.ipa
